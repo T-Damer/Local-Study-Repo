@@ -1,0 +1,393 @@
+You need to prepare a local study repository for a mock React/Frontend interview, with some Next.js-specific topics included.
+
+Goal:
+Create a project that contains:
+1) a working Next.js + React + TypeScript environment,
+2) a folder with interview questions/tasks,
+3) a separate folder with answers/solutions,
+4) some tasks should be coding tasks,
+5) some tasks should be architecture/theory-only questions,
+6) every question file must already contain the question as a comment at the top,
+7) every mirrored file in the answers folder must contain the solution or a strong interview-style answer.
+
+General requirements:
+- Use Next.js + React + TypeScript.
+- Use the App Router.
+- Install the necessary packages up front.
+- Do not add packages that are not actually needed.
+- Make sure the project is runnable.
+- After finishing, explain how to run the project.
+- Do not build a large production app; this is a mock interview practice repo.
+- All tasks should be self-contained and understandable without extra context.
+- Do not remove the question comments from the question files.
+- Questions and answers should be as structurally mirrored as possible.
+- If a task needs UI, create a minimal working UI.
+- If a task is theoretical, create a file with the question and a mirrored file with the answer.
+- Try to cover React, browser APIs, re-renders, effects, state management, workers, offline/cache, media/performance, and some realistic Next.js interview topics such as hydration, SSR, client/server boundaries, and routing.
+
+Create a project structure close to this:
+
+/
+  package.json
+  tsconfig.json
+  next.config.ts
+  README.md
+  app/
+    layout.tsx
+    page.tsx
+    globals.css
+    examples/
+      page.tsx
+  src/
+    shared/
+      types.ts
+      utils.ts
+  interview/
+    INDEX.md
+    questions/
+      coding/
+        01-event-loop-order.ts
+        02-use-effect-vs-layout-effect.tsx
+        03-nested-state-rerender.tsx
+        04-context-vs-store.ts
+        05-script-sdk-loader.tsx
+        06-tooltip-anchor-positioning.tsx
+        07-web-worker-heavy-task.tsx
+        08-offline-cache-strategy.ts
+        09-video-preview-loading.tsx
+        10-shadow-dom-vs-virtual-dom.ts
+        11-next-hydration-mismatch.tsx
+        12-next-routing-and-navigation.tsx
+        13-next-server-vs-client-components.tsx
+      architecture/
+        01-when-use-context-vs-zustand.md
+        02-service-worker-vs-web-worker.md
+        03-how-react-rerender-works.md
+        04-how-to-optimize-rendering.md
+        05-how-to-embed-third-party-sdk.md
+        06-how-to-store-large-assets-offline.md
+        07-nextjs-hydration-pitfalls.md
+        08-nextjs-routing-mental-model.md
+        09-nextjs-server-vs-client-components.md
+    answers/
+      INDEX.md
+      coding/
+        01-event-loop-order.ts
+        02-use-effect-vs-layout-effect.tsx
+        03-nested-state-rerender.tsx
+        04-context-vs-store.ts
+        05-script-sdk-loader.tsx
+        06-tooltip-anchor-positioning.tsx
+        07-web-worker-heavy-task.tsx
+        08-offline-cache-strategy.ts
+        09-video-preview-loading.tsx
+        10-shadow-dom-vs-virtual-dom.ts
+        11-next-hydration-mismatch.tsx
+        12-next-routing-and-navigation.tsx
+        13-next-server-vs-client-components.tsx
+      architecture/
+        01-when-use-context-vs-zustand.md
+        02-service-worker-vs-web-worker.md
+        03-how-react-rerender-works.md
+        04-how-to-optimize-rendering.md
+        05-how-to-embed-third-party-sdk.md
+        06-how-to-store-large-assets-offline.md
+        07-nextjs-hydration-pitfalls.md
+        08-nextjs-routing-mental-model.md
+        09-nextjs-server-vs-client-components.md
+
+Also add:
+- README.md
+- interview/INDEX.md with a list of all tasks and a short description
+- interview/answers/INDEX.md with a list of all answer files
+
+Packages:
+Install only what is actually needed. Baseline:
+- next
+- react
+- react-dom
+- typescript
+- @types/react
+- @types/react-dom
+- @types/node
+
+Optional if useful:
+- zustand
+- clsx
+
+If worker/offline/demo functionality does not require an extra package, do not add one.
+
+Important setup notes:
+- Use the Next.js App Router, not the Pages Router.
+- Keep the demo app simple.
+- If some files in `interview/questions` and `interview/answers` are not directly imported into the app, that is fine.
+- If you create example routes under `app/examples`, keep them minimal and focused.
+- Use `"use client"` only where actually needed.
+
+What each coding task should contain:
+
+1) coding/01-event-loop-order.ts
+Question file:
+- comments only, with several code snippets and the question “what will be logged and why?”
+- no answers
+Answer file:
+- the correct execution order
+- explanation of microtasks/macrotasks/requestAnimationFrame
+- at least 4 examples
+
+2) coding/02-use-effect-vs-layout-effect.tsx
+Question file:
+- a component with a visual positioning bug involving a popover/tooltip
+- comment question: why can this flicker and how would you fix it?
+Answer file:
+- corrected version
+- useLayoutEffect
+- short explanation of when not to use it
+
+3) coding/03-nested-state-rerender.tsx
+Question file:
+- a component where state is mutated incorrectly
+- comment question: why does rerender not happen as expected?
+Answer file:
+- correct immutable updates
+- explanation of referential equality
+- example with an array and a nested object
+
+4) coding/04-context-vs-store.ts
+Question file:
+- comment-only scenario:
+  “There is an interactive editor with selectedStep, timeline, playback, and filters. What would you keep in Context and what would you move into a store, and why?”
+Answer file:
+- a reasoned breakdown
+- short comparison of Context / Zustand / Redux / Jotai
+- concise and practical
+
+5) coding/05-script-sdk-loader.tsx
+Question file:
+- a hook or component for loading an external SDK script
+- comments asking:
+  “How do you avoid loading it multiple times?”
+  “How do you handle unmount before the script finishes loading?”
+  “How do you avoid crashing during SSR?”
+Answer file:
+- working `useExternalScript`
+- example of safe usage
+- protection against `window is not defined`
+
+6) coding/06-tooltip-anchor-positioning.tsx
+Question file:
+- there is a target element and a popover
+- the candidate needs to implement positioning inside the viewport
+- comment question should mention top/bottom placement, overflow, scroll/resize
+Answer file:
+- working solution
+- `getBoundingClientRect`
+- recompute on resize/scroll
+- basic flip logic
+
+7) coding/07-web-worker-heavy-task.tsx
+Question file:
+- there is a heavy computation running on the main thread
+- question: how would you move this into a worker?
+Answer file:
+- a simple Web Worker implementation
+- UI that demonstrates responsiveness
+- short explanation of why this is not a Service Worker use case
+
+8) coding/08-offline-cache-strategy.ts
+Question file:
+- a theory-plus-practical prompt:
+  “How would you make a demo list available offline, and how would you update the cache?”
+Answer file:
+- cache-first / network-first / stale-while-revalidate
+- when to use each
+- where to store metadata vs binary assets
+- why localStorage is bad for large files
+
+9) coding/09-video-preview-loading.tsx
+Question file:
+- a list of video cards
+- question: how do you avoid loading all videos immediately, while still showing previews and lazy-loading intelligently?
+Answer file:
+- example with IntersectionObserver
+- poster / metadata / lazy loading
+- short explanation of performance tradeoffs
+
+10) coding/10-shadow-dom-vs-virtual-dom.ts
+Question file:
+- comments with the question:
+  “What is Shadow DOM? What is Virtual DOM? What is the difference? When is Shadow DOM useful for an embeddable widget?”
+Answer file:
+- a clear concise answer
+- no fluff
+- explicitly mention that these are different abstraction layers
+
+11) coding/11-next-hydration-mismatch.tsx
+Question file:
+- create a small Next.js component with a deliberate hydration problem
+- examples may include using `Date.now()`, `Math.random()`, or `window`-dependent content during initial render
+- add comments asking:
+  “Why can this cause a hydration mismatch?”
+  “How would you fix it?”
+  “Which parts should render on the server vs on the client?”
+Answer file:
+- corrected version
+- explanation of hydration mismatch in practical terms
+- show at least one safe fix, for example moving unstable client-only values into `useEffect` or gating them behind client-only rendering
+- mention why rendering different HTML on server and client is a problem
+
+12) coding/12-next-routing-and-navigation.tsx
+Question file:
+- a small example around App Router navigation
+- include comments asking:
+  “When should you use `<Link>` vs `router.push()`?”
+  “What is the difference between route segments, layouts, and pages?”
+  “How would you preserve layout state across navigation?”
+Answer file:
+- a concise practical example
+- use `next/link` and `useRouter` correctly
+- explain when declarative navigation is better and when imperative navigation is appropriate
+- mention nested layouts and state persistence at the correct layout level
+
+13) coding/13-next-server-vs-client-components.tsx
+Question file:
+- create a scenario where the candidate must decide what should be a Server Component and what should be a Client Component
+- include comments asking:
+  “Where is `use client` needed?”
+  “What can run on the server?”
+  “What should stay client-side and why?”
+Answer file:
+- a clean split between server and client concerns
+- explain that interactive stateful UI needs Client Components
+- explain that data fetching and static rendering often fit Server Components well
+- mention bundle size and client JavaScript cost
+
+Architecture files:
+Create markdown files where the question is at the top, and in the mirrored answer file provide a strong, concise interview-style answer suitable for a 5–10 minute discussion.
+
+Requirements for architecture answers:
+- concise
+- structured
+- close to how someone would answer verbally in an interview
+- not huge essays
+- include examples where useful
+
+Architecture topics should include:
+
+1) architecture/01-when-use-context-vs-zustand.md
+Question:
+- When should you use Context, Zustand, Redux, or Jotai?
+Answer:
+- concise tradeoffs
+- practical examples
+- emphasize Context for low-frequency broad state and store solutions for frequently changing shared state
+
+2) architecture/02-service-worker-vs-web-worker.md
+Question:
+- What is the difference between a Service Worker and a Web Worker?
+Answer:
+- clear responsibilities
+- explain that Service Worker is mainly for network/caching/offline/background tasks, while Web Worker is for off-main-thread computation
+- explicitly mention that Service Worker does not render the DOM
+
+3) architecture/03-how-react-rerender-works.md
+Question:
+- How does React decide when to rerender? How are state comparisons done?
+Answer:
+- referential equality
+- parent rerenders, child rerenders, memoization
+- immutable updates
+- common mistakes with nested objects and arrays
+
+4) architecture/04-how-to-optimize-rendering.md
+Question:
+- How would you optimize a React app with laggy interactions?
+Answer:
+- profiling first
+- memoization, virtualization, debouncing/throttling, reducing unnecessary renders
+- browser-level issues like layout thrashing and heavy main-thread work
+
+5) architecture/05-how-to-embed-third-party-sdk.md
+Question:
+- How would you safely embed a third-party SDK script in a React or Next.js app?
+Answer:
+- avoid duplicate script injection
+- cleanup and lifecycle concerns
+- SSR safety
+- race conditions and loading states
+
+6) architecture/06-how-to-store-large-assets-offline.md
+Question:
+- How would you store large media assets offline in a web app?
+Answer:
+- Cache Storage vs IndexedDB
+- why localStorage is usually a bad fit
+- tradeoffs around eviction, quotas, and binary data
+
+7) architecture/07-nextjs-hydration-pitfalls.md
+Question:
+- What usually causes hydration issues in Next.js, and how do you avoid them?
+Answer:
+- server HTML must match the client’s first render
+- unstable values like time/randomness/user-agent-only data can break hydration
+- browser-only APIs should not be used during server render
+- practical mitigation patterns
+
+8) architecture/08-nextjs-routing-mental-model.md
+Question:
+- Explain the App Router mental model in Next.js.
+Answer:
+- route segments
+- nested layouts
+- pages
+- loading and error boundaries at a high level
+- why layout placement matters for persistence of UI state
+
+9) architecture/09-nextjs-server-vs-client-components.md
+Question:
+- How do you decide between Server Components and Client Components in Next.js?
+Answer:
+- default to server where possible
+- use client only where interactivity, browser APIs, or client hooks are needed
+- discuss tradeoffs in bundle size, flexibility, and complexity
+
+App / navigation:
+Create a minimal `app/page.tsx` that shows:
+- a title
+- a short explanation that this repo is for mock interview practice
+- a list of available coding and architecture files
+- optionally, links to a small `app/examples/page.tsx`
+
+Do not try to auto-render every task dynamically.
+A simple list is enough.
+
+If useful, create a small `app/examples/page.tsx` that links to a couple of live demo components for:
+- tooltip positioning
+- hydration mismatch example
+- worker example
+
+But keep it minimal.
+
+Quality requirements:
+- Code should be clean and easy to read.
+- The comments in the question files should feel like realistic interviewer prompts.
+- The answer files should contain not only the final code, but also a short explanation.
+- Do not overengineer the repo.
+- The question files may intentionally contain gaps, bugs, or incomplete implementations.
+- The answer files should fix and explain everything.
+- Next.js examples should be realistic and should not fight the framework.
+
+README:
+Add:
+- how to install dependencies
+- how to run the project
+- where the questions are
+- where the answers are
+- how to use the repo for pair interview practice
+- a short note explaining why this repo uses Next.js instead of Vite
+
+After finishing:
+1) list all created files,
+2) list installed dependencies,
+3) briefly describe what each task covers,
+4) verify that the project runs without errors.

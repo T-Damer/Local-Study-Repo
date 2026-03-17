@@ -21,7 +21,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── interview-prep/     # Frontend interview practice app (React + Vite)
+│       ├── interview/      # All question and answer files
+│       │   ├── questions/coding/       # 13 coding questions (.ts/.tsx)
+│       │   ├── questions/architecture/ # 9 architecture questions (.md)
+│       │   ├── answers/coding/         # 13 complete answers
+│       │   └── answers/architecture/   # 9 complete answers
+│       └── src/            # React app (browsable question index)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
